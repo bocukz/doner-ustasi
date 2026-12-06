@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Döner Ustası</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, esnaf neşesi, hızlı.
+   IDEA: gerçek dükkan: mahallenin çalışanları gelir, usta şişte hazırlar.
+   PICTURE: dönen tavuk döner şişi.
+   COLOUR and TYPE: tabela kırmızısı, hardal sarısı, marul yeşili; Baloo 2.
+   LAYOUT: tek ekran, kaydırma yok: tabela, rekor, selam, sipariş, şiş + içerik + menü, servis. */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#1a0d0b);--ink:light-dark(#2a1410,#fbeee0);--red:#c8231b;--red2:light-dark(#9e1812,#7a120d);--yel:#ffc928;--grn:#3e9b3a;--card:light-dark(#ffffff,#2b1814);--line:light-dark(#ecd9c2,#4a2b24);--mut:light-dark(#7a5a4a,#c8a898);--wood:light-dark(#e7c79a,#5a3a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.3 "Baloo 2",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.sign{background:var(--red);color:#fff;padding:6px 10px;display:flex;align-items:center;gap:6px;flex:none}
+.sign h1{margin:0;font-size:20px;font-weight:800;line-height:1;flex:1;white-space:nowrap}
+.stat{background:var(--red2);border-radius:10px;padding:2px 8px;font-weight:700;white-space:nowrap;font-size:14px}
+.stat b{color:var(--yel)}
+.rec{background:var(--yel);color:#2a1410;padding:3px 10px;display:flex;justify-content:space-between;gap:6px;font-weight:800;font-size:14px;flex:none}
+.rec span{white-space:nowrap}
+.hello{background:light-dark(#fff1c9,#33240f);padding:3px 10px;font-weight:700;font-size:15px;line-height:1.2;flex:none}
+</style>
+<header class="sign">
+  <h1>Döner Ustası</h1>
+  <div class="stat">Kasa <b id="money">0</b> ₺</div>
+  <div class="stat" id="lives">♥♥♥</div>
+  <div class="stat">Sv <b id="lvl">1</b></div>
+</header>
+<div class="rec"><span>🏆 Rekor: <b id="shoprec"></b> ₺</span><span>Geçene ayran bizden! 🥛</span></div>
+<div class="hello" id="hello">👋 Hoş geldiniz</div>
+
+<style>
+.cust{display:flex;gap:8px;align-items:flex-start;padding:8px 10px 2px;flex:none}
+.face{font-size:42px;line-height:1;flex:none}
+.face.in{animation:walk .45s ease-out}
+@keyframes walk{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}
+.bubble{flex:1;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:5px 8px;position:relative;min-height:46px}
+.bubble::before{content:"";position:absolute;left:-10px;top:14px;border:8px solid transparent;border-right-color:var(--line)}
+.order{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:14px;padding:0 8px;border-radius:999px;background:light-dark(#f6ead8,#3a2219);white-space:nowrap}
+.chip.ok{background:var(--grn);color:#fff}
+.chip.price{background:transparent;color:var(--mut);padding-left:2px}
+.pat{height:7px;border-radius:7px;background:var(--line);margin:5px 10px 0;overflow:hidden;flex:none}
+.pat i{display:block;height:100%;width:100%;background:var(--grn)}
+</style>
+<section style="flex:none">
+  <div class="cust">
+    <div class="face" id="face">🧔</div>
+    <div class="bubble"><div class="order" id="order"></div></div>
+  </div>
+  <div class="pat"><i id="patbar"></i></div>
+</section>
+
+<style>
+.st{margin:8px 10px 0;background:var(--wood);border-radius:16px;padding:8px;flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;flex:1;min-height:0}
+.spit{background:var(--card);border-radius:14px;padding:4px;text-align:center;display:flex;flex-direction:column;min-height:0}
+.spit svg{width:100%;flex:1;min-height:0;display:block}
+.spit .cnt{font-weight:800;font-size:15px;line-height:1.1}
+.spit .hint{font-size:12px;color:var(--mut);line-height:1.1}
+#meat{transform-origin:70px 80px}
+.chop #meat{animation:chop .18s}
+@keyframes chop{50%{transform:scaleX(.94) rotate(-3deg)}}
+.slice{position:fixed;font-size:22px;animation:fall .5s ease-in forwards;pointer-events:none;z-index:4}
+@keyframes fall{to{transform:translateY(60px) rotate(90deg);opacity:0}}
+.prep{background:var(--card);border-radius:14px;padding:6px 8px;display:flex;flex-direction:column;min-height:0}
+.prep b{font-size:12px;color:var(--mut)}
+.prep .what{font-size:18px;font-weight:800;line-height:1.15}
+.prep .bag{display:flex;flex-wrap:wrap;gap:2px;font-size:22px;line-height:1.1;margin-top:4px}
+.ings{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;flex:none}
+.ig{grid-column:span 3;background:var(--card);border-radius:10px;min-height:clamp(40px,6.4vh,52px);font-size:12.5px;font-weight:700;line-height:1;padding:2px}
+.ig span{display:block;font-size:19px;line-height:1.1}
+.ig.low{grid-column:span 4}
+.ig.on{background:var(--grn);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;flex:none}
+.mi{grid-column:span 2;background:var(--card);border:2px solid transparent;border-radius:10px;height:clamp(40px,6.4vh,52px);padding:2px;font-size:13.5px;line-height:1;font-weight:700}
+.mi:nth-child(n+4){grid-column:span 3}
+.mi small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:2px}
+.mi.on{border-color:var(--grn);background:light-dark(#e3f4df,#1f3a1d)}
+</style>
+<section class="st">
+  <div class="top">
+    <button class="spit" id="spit" aria-label="Dönerden et kes">
+      <svg viewBox="0 0 140 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <rect x="67" y="2" width="6" height="156" rx="3" fill="#8d8d8d"/>
+        <g id="meat">
+          <path d="M38 20 L102 20 L94 140 L46 140 Z" fill="#c9782c"/>
+          <path d="M38 20 L102 20 L99 44 L41 44 Z" fill="#e0953f"/>
+          <path d="M43 66 L97 66 L96 78 L44 78 Z M45 98 L95 98 L94 108 L46 108 Z" fill="#a95d1c"/>
+          <path d="M84 20 L102 20 L94 140 L84 140 Z" fill="#8f4a14" opacity=".55"/>
+          <path d="M40 22 L48 22 L52 138 L47 138 Z" fill="#f4c27c" opacity=".7"/>
+        </g>
+        <ellipse cx="70" cy="146" rx="34" ry="6" fill="#000" opacity=".15"/>
+      </svg>
+      <div class="cnt" id="cnt">Et: 0</div>
+      <div class="hint">Dokun, kes</div>
+    </button>
+    <div class="prep">
+      <b>Hazırlanan</b>
+      <div class="what" id="what">Ürün seç</div>
+      <div class="bag" id="bag"></div>
+    </div>
+  </div>
+  <div class="ings" id="ings"></div>
+  <div class="menu" id="menu"></div>
+</section>
+
+<style>
+.bar{flex:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.bar button{height:52px;border-radius:14px;font-size:18px;font-weight:800}
+#back{background:light-dark(#efe2d2,#3a2219)}
+#go{background:var(--grn);color:#fff;box-shadow:0 4px 0 #2a6e27}
+#go:active{transform:translateY(3px);box-shadow:0 1px 0 #2a6e27}
+</style>
+<div class="bar"><button id="back">🗑️ Çöpe</button><button id="go">Servis et ✓</button></div>
+
+<style>
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1}
+.ov{position:fixed;inset:0;background:color-mix(in srgb,var(--red) 93%,#000);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9;overflow:auto}
+.ov[hidden]{display:none}
+.box{max-width:400px;text-align:center}
+.box h2{font-size:42px;line-height:1.05;margin:0 0 6px;font-weight:800}
+.box p{margin:6px 0;font-size:17px}
+.box ul{text-align:left;padding-left:20px;margin:10px 0;font-size:15px}
+.big{font-size:50px;font-weight:800;color:var(--yel);line-height:1}
+.box button{margin-top:14px;background:var(--yel);color:#2a1410;font-weight:800;font-size:22px;border-radius:18px;padding:12px 40px;box-shadow:0 5px 0 #b88a00}
+.promo{background:rgba(0,0,0,.22);border-radius:14px;padding:10px;margin-top:12px;font-size:16px}
+.promo.win{background:var(--yel);color:#2a1410;font-weight:800;font-size:19px}
+</style>
+<div class="toast" id="toast"></div>
+<div class="ov" id="start">
+  <div class="box">
+    <h2>Döner Ustası</h2>
+    <p>Gerçek menü, gerçek fiyatlar. Dükkanı sen çevir!</p>
+    <ul>
+      <li>Ürünü seç, şişe dokunup eti kes: yarım ekmek ve tombik 2, tam ekmek, dürüm ve pilav üstü 3 dilim.</li>
+      <li>İçine ne istiyor bak: turşu, marul, özel mayonez, sos, soğan, domates, patates.</li>
+      <li>Hazırsa servis et, kasa gerçek fiyatlarla dolar</li>
+      <li>3 müşteri kızarsa dükkan kapanır</li>
+    </ul>
+    <button id="play">Dükkanı aç</button>
+  </div>
+</div>
+<div class="ov" id="end" hidden>
+  <div class="box">
+    <h2>Dükkan kapandı</h2>
+    <p>Bugünkü kasa</p>
+    <div class="big" id="final">0 ₺</div>
+    <p id="served"></p>
+    <div class="promo" id="promo"></div>
+    <button id="again">Tekrar aç</button>
+  </div>
+</div>
+
+</div>
+<script>
+{
+// Dükkanın rekoru: bunu geçen ayranı kazanır. Rekor kırılınca bu sayı güncellenir.
+const SHOP_RECORD=3000;
+
+const B={
+  tam:{n:'Tam ekmek',e:'🥖',m:3,p:125,pp:150},
+  yarim:{n:'Yarım ekmek',e:'🥖',m:2,p:70,pp:85},
+  tombik:{n:'Tombik',e:'🍞',m:2,p:85},
+  durum:{n:'Dürüm',e:'🌯',m:3,p:125,pp:150},
+  pilav:{n:'Pilav üstü',e:'🍛',m:3,p:200}
+};
+const IG={tursu:{n:'Turşu',e:'🥒'},marul:{n:'Marul',e:'🥬'},mayo:{n:'Özel mayonez',e:'🧄'},sos:{n:'Sos',e:'🥫'},sogan:{n:'Soğan',e:'🧅',low:1},domates:{n:'Domates',e:'🍅',low:1},patates:{n:'Patates',e:'🍟',low:1}};
+const PLAIN=['pilav'];
+const LV=[['tam','yarim','durum'],['tam','yarim','durum','tombik'],Object.keys(B)];
+
+// Müşteriler: [iş yeri, "ben ... " kısmı, isim, k=kadın]
+const W=[
+  ['dsi',"DSİ'den",['Efe','Kerem','Yusuf']],
+  ['karayollari','Karayollarından',['Ali','Serkan','Mehmet']],
+  ['tapu',"Tapu'dan",['Emre','Cem']],
+  ['kestel',"Kestel Tapu'dan",['Şevket','Volkan']],
+  ['osmangazi',"Osmangazi Tapu'dan",['Muhammet','Oğuz']],
+  ['denizbank',"Denizbank'tan",['Ati','Murat']],
+  ['sinpas',"Sinpaş'tan",['Samet','Burak','Şehri','Kutay']],
+  ['utu',"Ütü Paket'ten",['Ayşe','Ahmet']],
+  ['sanayi','sanayiden',['Ömer','Halil','Kadir']],
+  ['toptanci','toptancı',['Hasan','Recep']]
+];
+const WOMEN=['Ayşe','Şehri'];
+const HI=['Merhaba Habib abi','Merhaba Hamide abla','Kolay gelsin Habib abi','Kolay gelsin Hamide abla','Selamün aleyküm Habib abi','Hayırlı işler Hamide abla'];
+const MFACE=['🧔','👨','👴','👷','👨‍🔧','👨‍💼','🧑‍🦱','🧔‍♂️'],WFACE=['👩','🧕','👩‍💼','👩‍🦱'];
+let lastW='';
+function nextCustomer(){
+  let w;do{w=rnd(W)}while(w[0]===lastW);lastW=w[0];
+  const name=rnd(w[2]);
+  const who=w[0]==='toptanci'?`ben toptancı ${name}`:`ben ${w[1]} ${name}`;
+  return {line:`${rnd(HI)}, ${who}`,face:rnd(WOMEN.includes(name)?WFACE:MFACE)};
+}
+
+const $=id=>document.getElementById(id);
+const tl=n=>n.toLocaleString('tr-TR');
+const sameSet=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));
+let S={};
+let best=0;try{best=+localStorage.getItem('doner-best4')||0}catch(e){}
+$('shoprec').textContent=tl(Math.max(SHOP_RECORD,best));
+$('ings').innerHTML=Object.entries(IG).map(([k,g])=>`<button class="ig${g.low?' low':''}" data-k="${k}"><span>${g.e}</span>${g.n}</button>`).join('');
+
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function priceOf(f){const b=B[f.b];return f.ings.has('patates')&&b.pp?b.pp:b.p}
+
+function newOrder(){
+  const lv=Math.min(S.lvl,LV.length)-1;
+  const b=rnd(LV[lv]);
+  const ings=new Set(PLAIN.includes(b)?[]:Object.keys(IG).filter(k=>k==='patates'?(B[b].pp&&Math.random()<.45):Math.random()<(IG[k].low?.35:k==='sos'?.4:.75)));
+  S.order={f:{b,ings}};S.order.total=priceOf(S.order.f);
+  resetPrep();
+  S.pmax=Math.max(9,20-S.lvl*1.2);S.pleft=S.pmax;
+  const c=nextCustomer();
+  const f=$('face');f.textContent=c.face;f.classList.remove('in');void f.offsetWidth;f.classList.add('in');
+  $('hello').textContent='👋 '+c.line;
+  S.busy=false;draw();
+}
+function resetPrep(){S.prep={b:null,ings:new Set(),m:0}}
+
+function draw(){
+  const o=S.order,p=S.prep;
+  const fOk=p.b===o.f.b,mOk=p.m===B[o.f.b].m;
+  $('order').innerHTML=[`<span class="chip${fOk?' ok':''}">${B[o.f.b].e} ${B[o.f.b].n}</span>`,
+    `<span class="chip${mOk?' ok':''}">🍗 Tavuk ${B[o.f.b].m} dilim</span>`,
+    ...(o.f.ings.size?[...o.f.ings].map(k=>`<span class="chip${p.ings.has(k)?' ok':''}">${IG[k].e} ${IG[k].n}</span>`):['<span class="chip">Sade</span>']),
+    `<span class="chip price">${tl(o.total)} ₺</span>`].join('');
+  const need=p.b?B[p.b].m:null;
+  $('cnt').textContent=need===null?`Et: ${p.m}`:`Et: ${p.m}/${need}`;
+  $('what').textContent=p.b?B[p.b].e+' '+B[p.b].n:'Ürün seç';
+  $('bag').innerHTML=(p.m?'🍗'.repeat(p.m):'')+[...p.ings].map(k=>IG[k].e).join('');
+  document.querySelectorAll('.ig').forEach(x=>x.classList.toggle('on',p.ings.has(x.dataset.k)));
+  $('menu').innerHTML=Object.entries(B).map(([k,b])=>`<button class="mi${p.b===k?' on':''}" data-k="${k}">${b.n}<small>${b.p} ₺</small></button>`).join('');
+  $('money').textContent=tl(S.money);
+  $('lives').textContent='♥'.repeat(S.lives)+'♡'.repeat(3-S.lives);
+  $('lvl').textContent=S.lvl;
+}
+
+let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),1300)}
+
+$('menu').addEventListener('click',e=>{
+  const x=e.target.closest('.mi');if(!x||!S.on||S.busy)return;
+  S.prep.b=x.dataset.k;draw();
+});
+$('ings').addEventListener('click',e=>{
+  const x=e.target.closest('.ig');if(!x||!S.on||S.busy)return;
+  const k=x.dataset.k,s=S.prep.ings;s.has(k)?s.delete(k):s.add(k);draw();
+});
+$('spit').addEventListener('click',()=>{
+  if(!S.on||S.busy)return;
+  if(S.prep.m>=3){toast('En fazla 3 dilim');return}
+  S.prep.m++;
+  const sp=$('spit');sp.classList.remove('chop');void sp.offsetWidth;sp.classList.add('chop');
+  const s=document.createElement('span');s.className='slice';s.textContent='🍗';
+  const r=sp.getBoundingClientRect();s.style.left=(r.left+r.width/2-10)+'px';s.style.top=(r.top+r.height*.4)+'px';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),520);
+  draw();
+});
+$('back').onclick=()=>{if(!S.on||S.busy)return;resetPrep();draw()};
+$('go').onclick=()=>{if(!S.on||S.busy)return;serve()};
+
+function serve(){
+  const o=S.order,t=S.prep;
+  if(!t.b){toast('Önce ürün seç');return}
+  let err='';
+  if(t.b!==o.f.b)err='Yanlış ürün!';
+  else if(t.m<B[t.b].m)err='Et eksik! Porsiyon tartılır';
+  else if(t.m>B[t.b].m)err='Fazla et koydun, dükkan zarar etti!';
+  else if(!sameSet(t.ings,o.f.ings)){
+    const miss=[...o.f.ings].find(k=>!t.ings.has(k)),extra=[...t.ings].find(k=>!o.f.ings.has(k));
+    err=miss==='mayo'?'Özel mayonez yok mu usta?':miss?`${IG[miss].n} unutuldu!`:`${IG[extra].n} istememişti!`;
+  }
+  if(err){S.lives--;toast(err);$('face').textContent='😠'}
+  else{
+    S.money+=o.total;S.served++;
+    const fast=S.pleft/S.pmax>.6;
+    $('face').textContent=fast?'🤩':'😋';
+    if(S.served%4===0){S.lvl++;toast(`+${tl(o.total)} ₺ · Seviye ${S.lvl}!`)}
+    else toast(`+${tl(o.total)} ₺${fast?' · Ellerine sağlık!':''}`);
+  }
+  next();
+}
+function next(){
+  S.busy=true;draw();
+  if(S.lives<=0){setTimeout(over,800);return}
+  setTimeout(newOrder,700);
+}
+function over(){
+  S.on=false;
+  const target=Math.max(SHOP_RECORD,best),win=S.money>target;
+  if(S.money>best){best=S.money;try{localStorage.setItem('doner-best4',best)}catch(e){}}
+  $('shoprec').textContent=tl(Math.max(SHOP_RECORD,best));
+  $('final').textContent=tl(S.money)+' ₺';
+  $('served').textContent=`${S.served} müşteriye servis yaptın`;
+  const pr=$('promo');pr.classList.toggle('win',win);
+  pr.textContent=win?'🎉 REKORU GEÇTİN! Bu ekranı kasada göster, ayranın bizden 🥛':`Rekor ${tl(target)} ₺. Geçersen ayran bizden!`;
+  $('end').hidden=false;
+}
+let last=0;
+function loop(t){
+  const dt=last?Math.min(.1,(t-last)/1000):0;last=t;
+  if(S.on&&!S.busy){
+    S.pleft-=dt;
+    const p=Math.max(0,S.pleft/S.pmax),bar=$('patbar');
+    bar.style.width=(p*100)+'%';
+    bar.style.background=p>.5?'var(--grn)':p>.25?'var(--yel)':'var(--red)';
+    if(S.pleft<=0){S.lives--;toast('Müşteri beklemekten sıkılıp gitti');$('face').textContent='😤';next()}
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function start(){
+  S={money:0,lives:3,lvl:1,served:0,on:true,busy:false};
+  $('start').hidden=true;$('end').hidden=true;
+  newOrder();
+}
+$('play').onclick=start;$('again').onclick=start;
+}
+</script>
+</body>
+</html>
