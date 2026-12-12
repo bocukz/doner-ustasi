@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bocukz Oyunları</title>
+<meta name="description" content="bocukz'un yaptığı oyunlar: Top Arrow, Döner Ustası ve yakında gelecek yeni oyunlar.">
+<style>
+  :root{
+    --bg:#14102a; --card:#1f1940; --card2:#2a2257; --text:#f4f1ff; --muted:#b7aee0;
+    --tq:#3fe0d0; --purple:#8b5cf6; --green:#4ade80; --pink:#f472b6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(circle at 20% 0%,#2e1f6b 0,transparent 55%),
+               radial-gradient(circle at 100% 100%,#0f3d44 0,transparent 50%),var(--bg);
+    color:var(--text);min-height:100vh;padding:28px 18px 48px;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+  header{text-align:center;margin-bottom:28px}
+  .logo{
+    width:84px;height:84px;margin:0 auto 14px;border-radius:24px;
+    background:linear-gradient(135deg,var(--purple),var(--tq));
+    display:grid;place-items:center;font-size:44px;
+    box-shadow:0 10px 30px rgba(139,92,246,.45);
+  }
+  h1{font-size:2rem;letter-spacing:.5px}
+  h1 span{color:var(--tq)}
+  header p{color:var(--muted);margin-top:6px}
+  h2{font-size:.85rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:26px 4px 12px}
+  .card{
+    display:flex;gap:16px;align-items:center;background:var(--card);
+    border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:16px;margin-bottom:14px;
+    text-decoration:none;color:inherit;transition:transform .15s,background .15s;
+  }
+  a.card:hover,a.card:active{transform:translateY(-2px);background:var(--card2)}
+  .icon{
+    flex:0 0 72px;height:72px;border-radius:18px;display:grid;place-items:center;font-size:38px;
+  }
+  .i1{background:linear-gradient(135deg,#6d28d9,#3fe0d0)}
+  .i2{background:linear-gradient(135deg,#7c3aed,#f472b6)}
+  .i3{background:linear-gradient(135deg,#0e7490,#4ade80)}
+  .i4{background:linear-gradient(135deg,#1e3a8a,#8b5cf6)}
+  .info{flex:1;min-width:0}
+  .info h3{font-size:1.15rem;margin-bottom:3px}
+  .info p{color:var(--muted);font-size:.92rem;line-height:1.35}
+  .btn{
+    display:inline-block;margin-top:9px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:.85rem;
+    background:var(--tq);color:#10202a;
+  }
+  .btn.play{background:var(--green)}
+  .tag{
+    display:inline-block;margin-top:9px;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700;
+    background:rgba(139,92,246,.2);color:#cdb8ff;border:1px dashed rgba(139,92,246,.6);
+  }
+  .soon{opacity:.85}
+  .yt{
+    display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;padding:14px;
+    border-radius:16px;background:var(--purple);color:#fff;text-decoration:none;font-weight:700;
+  }
+  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🎮</div>
+    <h1>bocukz <span>Oyunları</span></h1>
+    <p>Kendi yaptığım oyunlar burada. Hepsini dene!</p>
+  </header>
+
+  <h2>🟢 Şimdi oyna</h2>
+
+  <a class="card" href="https://play.google.com/store/apps/details?id=com.bocukz.toparrow" target="_blank" rel="noopener">
+    <div class="icon i1">🏹</div>
+    <div class="info">
+      <h3>Top Arrow</h3>
+      <p>Beynini çalıştıran eğlenceli bir bulmaca oyunu!</p>
+      <span class="btn">Google Play'den indir</span>
+    </div>
+  </a>
+
+  <a class="card" href="https://bocukz.github.io/doner-ustasi/" target="_blank" rel="noopener">
+    <div class="icon i2">🌯</div>
+    <div class="info">
+      <h3>Döner Ustası</h3>
+      <p>Siparişleri hızlı hazırla, rekoru kır! İndirmeden telefonda oyna.</p>
+      <span class="btn play">Hemen oyna</span>
+    </div>
+  </a>
+
+  <h2>⏳ Yakında</h2>
+
+  <div class="card soon">
+    <div class="icon i3">🧊</div>
+    <div class="info">
+      <h3>Cubopia</h3>
+      <p>Renkli küpleri topla, 3D şekilleri blok blok çöz.</p>
+      <span class="tag">Çok yakında Google Play'de</span>
+    </div>
+  </div>
+
+  <div class="card soon">
+    <div class="icon i4">🏎️</div>
+    <div class="info">
+      <h3>Araba Parkur</h3>
+      <p>Arkadaşlarınla çok oyunculu araba parkuru: takla, rampa, uçuş!</p>
+      <span class="tag">Yapım aşamasında · Steam</span>
+    </div>
+  </div>
+
+  <a class="yt" href="https://www.youtube.com/@bocukz" target="_blank" rel="noopener">▶️ YouTube kanalım: bocukz</a>
+
+  <footer>© bocukz · Yeni oyunlar geldikçe bu sayfaya eklenecek</footer>
+</div>
+</body>
+</html>
