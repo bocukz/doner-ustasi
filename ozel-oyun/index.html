@@ -41,18 +41,20 @@ section{padding:64px 0}
 .rec{background:#fff;color:#1d2bd8;border-radius:12px;text-align:center;font-weight:700;padding:10px;font-size:14px}
 @media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>.lang{position:fixed;top:12px;right:12px;z-index:9;background:var(--bg);color:var(--blue);border:2px solid var(--blue);border-radius:99px;font:700 15px Inter,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer}</style>
+<button class="lang" id="lang" type="button">English</button>
 <header class="hero"><div class="w hg">
 <div>
-<h1>Müşterin sırada beklerken senin dükkanında oyun oynasın</h1>
-<p>Kendi menün, kendi fiyatların ve kendi logonla telefonda oynanan bir mini oyun hazırlıyoruz. Masaya bir QR koyarsın, müşteri okutur ve oynar. Rekoru kırana sen ufak bir ikram verirsin, o da arkadaşını getirir.</p>
-<div class="cta"><a class="btn" href="#paket">Paketleri gör</a><a class="btn o" href="https://bocukz.github.io/doner-ustasi/">Örnek oyunu oyna</a></div>
+<h1 data-en="Let your customers play a game in your shop while they wait">Müşterin sırada beklerken senin dükkanında oyun oynasın</h1>
+<p data-en="We build a mini game with your own menu, prices and logo that plays on any phone. Put a QR code on the table, customers scan it and play. Give a small treat to whoever beats the record, and they bring their friends.">Kendi menün, kendi fiyatların ve kendi logonla telefonda oynanan bir mini oyun hazırlıyoruz. Masaya bir QR koyarsın, müşteri okutur ve oynar. Rekoru kırana sen ufak bir ikram verirsin, o da arkadaşını getirir.</p>
+<div class="cta"><a class="btn" href="#paket" data-en="See packages">Paketleri gör</a><a class="btn o" href="https://bocukz.github.io/doner-ustasi/" data-en="Play the demo">Örnek oyunu oyna</a></div>
 </div>
 <div class="phone" aria-label="Örnek oyun ekranı çizimi"><div class="scr">
-<div class="top"><span>Puan 1.250</span><span>0:42</span></div>
-<div class="shop">Senin Dükkanın</div>
-<div class="ord"><b>Sipariş geldi!</b>1 dürüm, 1 ayran, 1 patates</div>
+<div class="top"><span data-en="Score 1,250">Puan 1.250</span><span>0:42</span></div>
+<div class="shop" data-en="Your Shop">Senin Dükkanın</div>
+<div class="ord"><b data-en="New order!">Sipariş geldi!</b><span data-en="1 wrap, 1 ayran, 1 fries">1 dürüm, 1 ayran, 1 patates</span></div>
 <div class="items"><div class="it"><i></i>Dürüm</div><div class="it"><i></i>Ayran</div><div class="it"><i></i>Patates</div><div class="it"><i></i>Lahmacun</div><div class="it"><i></i>Tost</div><div class="it"><i></i>Çay</div></div>
-<div class="rec">Rekoru kır, çay bizden!</div>
+<div class="rec" data-en="Beat the record, tea is on us!">Rekoru kır, çay bizden!</div>
 </div></div>
 </div></header>
 
@@ -63,12 +65,12 @@ section{padding:64px 0}
 .st p{margin:0;color:var(--grey)}
 </style>
 <section><div class="w">
-<h2>Nasıl çalışır?</h2>
+<h2 data-en="How it works">Nasıl çalışır?</h2>
 <div class="steps">
-<div class="st"><b>1</b><h3>Menünü gönder</h3><p>Menünün fotoğrafını, fiyatlarını ve logonu e-postayla göndermen yeterli.</p></div>
-<div class="st"><b>2</b><h3>Oyunun hazırlanır</h3><p>Ürünlerin, fiyatların ve dükkanının adı oyuna girer. Telefonda ve bilgisayarda çalışır, uygulama indirmek gerekmez.</p></div>
-<div class="st"><b>3</b><h3>QR afişin gelir</h3><p>Masaya, vitrine ya da menüye koyacağın, baskıya hazır QR afişi de pakete dahil.</p></div>
-<div class="st"><b>4</b><h3>Müşteri oynar, geri gelir</h3><p>Rekor kampanyası ile müşteri hem eğlenir hem dükkanını arkadaşlarına anlatır.</p></div>
+<div class="st"><b>1</b><h3 data-en="Send your menu">Menünü gönder</h3><p data-en="Just email a photo of your menu, your prices and your logo.">Menünün fotoğrafını, fiyatlarını ve logonu e-postayla göndermen yeterli.</p></div>
+<div class="st"><b>2</b><h3 data-en="We build your game">Oyunun hazırlanır</h3><p data-en="Your products, prices and shop name go into the game. It works on phones and computers, no app download needed.">Ürünlerin, fiyatların ve dükkanının adı oyuna girer. Telefonda ve bilgisayarda çalışır, uygulama indirmek gerekmez.</p></div>
+<div class="st"><b>3</b><h3 data-en="Get your QR poster">QR afişin gelir</h3><p data-en="A print-ready QR poster for your tables, window or menu is included.">Masaya, vitrine ya da menüye koyacağın, baskıya hazır QR afişi de pakete dahil.</p></div>
+<div class="st"><b>4</b><h3 data-en="Customers play and come back">Müşteri oynar, geri gelir</h3><p data-en="With a high score reward, customers have fun and tell their friends about your shop.">Rekor kampanyası ile müşteri hem eğlenir hem dükkanını arkadaşlarına anlatır.</p></div>
 </div>
 </div></section>
 
@@ -84,8 +86,8 @@ section{padding:64px 0}
 .tag{align-self:flex-start;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
 </style>
 <section id="paket"><div class="w">
-<h2>Paketler</h2>
-<p class="note">Fiyatlar başlangıç önerisidir, ilk müşterilere özel indirimli.</p>
+<h2 data-en="Packages">Paketler</h2>
+<p class="note" data-en="Launch prices, discounted for our first customers.">Fiyatlar başlangıç önerisidir, ilk müşterilere özel indirimli.</p>
 <div class="pk" id="pk"></div>
 </div></section>
 
@@ -97,11 +99,11 @@ section{padding:64px 0}
 </style>
 <section><div class="w ex">
 <div>
-<h2>Gerçek bir dükkanda çalışıyor</h2>
-<p>Örnek oyun, Bursa'daki aile işletmemiz olan tavuk dönercinin gerçek menüsü ve fiyatlarıyla yapıldı. Müşteriler dükkandaki QR afişini okutup sırada beklerken oynuyor. Senin dükkanın için de aynısını hazırlıyoruz.</p>
-<a class="btn" href="https://bocukz.github.io/doner-ustasi/">Döner Ustası'nı oyna</a>
+<h2 data-en="Running in a real shop">Gerçek bir dükkanda çalışıyor</h2>
+<p data-en="The demo was made with the real menu and prices of our family chicken döner shop in Bursa, Turkey. Customers scan the QR poster in the shop and play while they wait. We can build the same for your business.">Örnek oyun, Bursa'daki aile işletmemiz olan tavuk dönercinin gerçek menüsü ve fiyatlarıyla yapıldı. Müşteriler dükkandaki QR afişini okutup sırada beklerken oynuyor. Senin dükkanın için de aynısını hazırlıyoruz.</p>
+<a class="btn" href="https://bocukz.github.io/doner-ustasi/" data-en="Play Döner Ustası">Döner Ustası'nı oyna</a>
 </div>
-<div><div class="big">3 gün</div><p>Menün elimize ulaştıktan sonra standart teslim süresi.</p></div>
+<div><div class="big" data-en="3 days">3 gün</div><p data-en="Standard delivery time after we receive your menu.">Menün elimize ulaştıktan sonra standart teslim süresi.</p></div>
 </div></section>
 
 <style>
@@ -110,7 +112,7 @@ section{padding:64px 0}
 .faq p{margin:8px 0 0;color:var(--grey)}
 </style>
 <section class="faq"><div class="w" style="max-width:820px">
-<h2>Sık sorulanlar</h2>
+<h2 data-en="FAQ">Sık sorulanlar</h2>
 <div id="faq"></div>
 </div></section>
 
@@ -122,28 +124,48 @@ section{padding:64px 0}
 footer{padding:24px 0;text-align:center}
 </style>
 <section class="ct"><div class="w">
-<h2>Dükkanının oyununu hazırlayalım</h2>
-<p>Menünün fotoğrafını gönder, aynı gün sana oyunundan bir ekran görüntüsü yollayalım. Beğenmezsen ödeme yok.</p>
-<a class="btn" href="mailto:agirmansahinhamide@gmail.com?subject=D%C3%BCkkan%C4%B1ma%20%C3%B6zel%20oyun">E-posta gönder</a>
+<h2 data-en="Let&#x27;s build your shop&#x27;s game">Dükkanının oyununu hazırlayalım</h2>
+<p data-en="Send a photo of your menu and we will send you a screenshot of your game the same day. If you do not like it, you do not pay.">Menünün fotoğrafını gönder, aynı gün sana oyunundan bir ekran görüntüsü yollayalım. Beğenmezsen ödeme yok.</p>
+<a class="btn" href="mailto:agirmansahinhamide@gmail.com?subject=D%C3%BCkkan%C4%B1ma%20%C3%B6zel%20oyun" data-en="Send an email">E-posta gönder</a>
 <p style="margin-top:12px;font-weight:600">agirmansahinhamide@gmail.com</p>
 </div></section>
-<footer class="w note">bocukz oyun stüdyosu</footer>
+<footer class="w note" data-en="bocukz game studio">bocukz oyun stüdyosu</footer>
 
 <script>
 {
-const paket=[
- {ad:"Başlangıç",fiyat:"1.500 ₺",ozel:["Menünden 6 ürün","Dükkan adın ve renklerin","Rekor tablosu","Baskıya hazır QR afiş","Bizim adresimizde yayın"]},
- {ad:"Dükkan",fiyat:"3.000 ₺",best:true,ozel:["Menünün tamamı ve fiyatların","Logon ve kendi kampanya yazın","Rekor ikramı ayarı","QR afiş ve masa kartı","1 yıl ücretsiz fiyat güncelleme"]},
- {ad:"Zincir",fiyat:"6.000 ₺",ozel:["Birden fazla şube","Şubeye özel rekor tablosu","Instagram için oyun videosu","Kendi alan adında yayın","Öncelikli destek"]}
-];
-document.getElementById('pk').innerHTML=paket.map(p=>`<div class="card${p.best?' best':''}">${p.best?'<span class="tag">En çok seçilen</span>':''}<h3>${p.ad}</h3><div class="pr">${p.fiyat}</div><ul>${p.ozel.map(o=>`<li>${o}</li>`).join('')}</ul></div>`).join('');
-const sss=[
- ["Müşterinin uygulama indirmesi gerekiyor mu?","Hayır. QR'ı okutunca oyun telefonun tarayıcısında açılır."],
- ["Fiyatlarım değişirse ne olacak?","Dükkan paketinde 1 yıl boyunca fiyat güncellemesi ücretsiz. Yeni fiyatları atman yeterli."],
- ["Aylık ücret var mı?","Yok. Bir kere ödersin, oyun senin olur."],
- ["Rekor ikramını nasıl takip ederim?","Müşteri rekoru kırınca ekranda özel bir tebrik çıkar, kasada göstermesi yeterli."]
-];
-document.getElementById('faq').innerHTML=sss.map(s=>`<details><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join('');
+const T={
+ tr:{paket:[
+  {ad:"Başlangıç",fiyat:"1.500 ₺",ozel:["Menünden 6 ürün","Dükkan adın ve renklerin","Rekor tablosu","Baskıya hazır QR afiş","Bizim adresimizde yayın"]},
+  {ad:"Dükkan",fiyat:"3.000 ₺",best:true,ozel:["Menünün tamamı ve fiyatların","Logon ve kendi kampanya yazın","Rekor ikramı ayarı","QR afiş ve masa kartı","1 yıl ücretsiz fiyat güncelleme"]},
+  {ad:"Zincir",fiyat:"6.000 ₺",ozel:["Birden fazla şube","Şubeye özel rekor tablosu","Instagram için oyun videosu","Kendi alan adında yayın","Öncelikli destek"]}],
+  best:"En çok seçilen",
+  sss:[["Müşterinin uygulama indirmesi gerekiyor mu?","Hayır. QR'ı okutunca oyun telefonun tarayıcısında açılır."],["Fiyatlarım değişirse ne olacak?","Dükkan paketinde 1 yıl boyunca fiyat güncellemesi ücretsiz. Yeni fiyatları atman yeterli."],["Aylık ücret var mı?","Yok. Bir kere ödersin, oyun senin olur."],["Rekor ikramını nasıl takip ederim?","Müşteri rekoru kırınca ekranda özel bir tebrik çıkar, kasada göstermesi yeterli."]],
+  btn:"English",title:"Dükkanına özel oyun"},
+ en:{paket:[
+  {ad:"Starter",fiyat:"$50",ozel:["6 products from your menu","Your shop name and colors","High score table","Print-ready QR poster","Hosted on our address"]},
+  {ad:"Full Menu",fiyat:"$100",best:true,ozel:["Your full menu and prices","Your logo and campaign message","High score reward setup","QR poster and table card","Source code included"]},
+  {ad:"Campaign",fiyat:"$200",ozel:["Extra levels","Coupon or discount code reward","Leaderboard per branch","Short promo video","Priority support"]}],
+  best:"Most popular",
+  sss:[["Do customers need to download an app?","No. Scanning the QR code opens the game in the phone browser."],["What if my prices change?","Send us the new prices and we update the game."],["Is there a monthly fee?","No. You pay once and the game is yours."],["How do I check the high score reward?","When a customer beats the record a special message appears. They just show it at the counter."]],
+  btn:"Türkçe",title:"Custom game for your shop"}
+};
+const els=[...document.querySelectorAll('[data-en]')];
+els.forEach(e=>e.dataset.tr=e.textContent);
+const pk=document.getElementById('pk'),faq=document.getElementById('faq'),b=document.getElementById('lang');
+function set(l){
+ const t=T[l];
+ els.forEach(e=>e.textContent=e.dataset[l]);
+ pk.innerHTML=t.paket.map(p=>`<div class="card${p.best?' best':''}">${p.best?`<span class="tag">${t.best}</span>`:''}<h3>${p.ad}</h3><div class="pr">${p.fiyat}</div><ul>${p.ozel.map(o=>`<li>${o}</li>`).join('')}</ul></div>`).join('');
+ faq.innerHTML=t.sss.map(s=>`<details><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join('');
+ b.textContent=t.btn; document.documentElement.lang=l; document.title=t.title;
+ try{localStorage.setItem('dil',l)}catch(e){}
+ if(location.hash!=='#'+l&&(l==='en'||location.hash==='#en'))history.replaceState(null,'',l==='en'?'#en':location.pathname);
+}
+let cur=/^tr/i.test(navigator.language||'tr')?'tr':'en';
+try{cur=localStorage.getItem('dil')||cur}catch(e){}
+if(location.hash==='#en')cur='en';
+b.addEventListener('click',()=>{cur=cur==='tr'?'en':'tr';set(cur)});
+set(cur);
 }
 </script>
 </body>
