@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Corner Café Rush – demo game by bocukz</title>
+<meta name="description" content="A branded mini game demo for cafés: serve customers the right drinks and pastries before they leave. Made by bocukz – your shop's menu can go here.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a1d17;--panel:#3b2a21;--cream:#f6ead8;--brown:#6b4430;--teal:#1fa39a;--teal2:#137a73;--ink:#2a1d17;--soft:#cbb59c;--bad:#c9524a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-family:Fredoka,system-ui,sans-serif;overflow:hidden;user-select:none}
+#app{max-width:480px;margin:auto;height:100%;display:flex;flex-direction:column;padding:10px 10px 12px;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:center;background:var(--teal2);border-radius:14px;padding:8px 12px;font-weight:700}
+.top .name{font-size:19px}
+.pill{background:#0004;border-radius:99px;padding:3px 10px;font-size:15px}
+.rec{background:var(--cream);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:600;display:flex;justify-content:space-between}
+.queue{display:flex;gap:8px;min-height:128px}
+.cust{flex:1;min-width:0;background:var(--panel);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;border:3px solid transparent;transition:transform .15s}
+.cust.sel{border-color:var(--teal)}
+.cust .face{font-size:34px;line-height:1}
+.cust .want{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-size:22px;min-height:28px}
+.cust .want span.done{opacity:.25}
+.cust .bar{width:100%;height:6px;background:#0005;border-radius:9px;overflow:hidden;margin-top:auto}
+.cust .bar i{display:block;height:100%;background:var(--teal);transition:width .2s linear}
+.cust.empty{opacity:.35;justify-content:center;font-size:13px}
+.tray{background:var(--cream);color:var(--ink);border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px;min-height:58px}
+.tray .lbl{font-size:13px;font-weight:600;color:var(--brown)}
+.tray .items{flex:1;font-size:26px;letter-spacing:2px;min-width:0;overflow:hidden;white-space:nowrap}
+.tray button{background:none;border:2px solid var(--brown);color:var(--brown);border-radius:10px;font:600 14px Fredoka;padding:6px 10px;min-height:40px}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-height:0}
+.item{background:var(--panel);border:0;border-radius:14px;color:var(--cream);font:600 14px Fredoka;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;cursor:pointer}
+.item b{font-size:32px;line-height:1}
+.item small{color:var(--soft);font-size:12px}
+.item:active{transform:scale(.95);background:var(--brown)}
+.serve{background:var(--teal);color:#fff;border:0;border-radius:14px;font:700 22px Fredoka;min-height:58px;cursor:pointer;box-shadow:0 4px 0 var(--teal2)}
+.serve:active{transform:translateY(2px);box-shadow:0 2px 0 var(--teal2)}
+.toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);background:var(--cream);color:var(--ink);font-weight:700;font-size:22px;padding:10px 18px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+.ov{position:fixed;inset:0;background:#1a120ecc;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}
+.card{background:var(--cream);color:var(--ink);border-radius:20px;padding:24px 20px;max-width:380px;width:100%;text-align:center}
+.card h1{margin:0 0 6px;font-size:30px;color:var(--brown)}
+.card p{margin:6px 0;font-size:16px;line-height:1.4}
+.card ul{text-align:left;padding-left:20px;margin:10px 0;font-size:15px;line-height:1.5}
+.card .big{font-size:44px;font-weight:700;color:var(--teal2)}
+.card button{margin-top:12px;background:var(--teal);color:#fff;border:0;border-radius:14px;font:700 20px Fredoka;padding:12px 26px;min-height:50px;cursor:pointer}
+.by{font-size:12px;color:#8a7766;margin-top:10px}
+.by a{color:var(--teal2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="top"><span class="name">☕ Corner Café</span><span><span class="pill" id="sc">$0</span> <span class="pill" id="tm">60s</span></span></div>
+ <div class="rec"><span>🏆 Record: <b id="rc">$0</b></span><span>Beat it: free cookie! 🍪</span></div>
+ <div class="queue" id="q"></div>
+ <div class="tray"><span class="lbl">Tray</span><span class="items" id="tr"></span><button id="clr" type="button">Clear</button></div>
+ <div class="menu" id="mn"></div>
+ <button class="serve" id="sv" type="button">Serve ✓</button>
+</div>
+<div class="toast" id="ts"></div>
+<div class="ov" id="ov"><div class="card" id="cd"></div></div>
+<script>
+{
+const MENU=[{e:'☕',n:'Espresso',p:3},{e:'🥛',n:'Latte',p:4},{e:'🍵',n:'Tea',p:2},{e:'🧃',n:'Juice',p:3},{e:'🥐',n:'Croissant',p:3},{e:'🍰',n:'Cake',p:5},{e:'🍪',n:'Cookie',p:2},{e:'🥪',n:'Sandwich',p:6},{e:'🧁',n:'Muffin',p:3}];
+const FACES=['🧑','👩','👨‍🦱','👵','🧔','👩‍🦰','🧑‍🎓','👨‍💼'];
+const $=id=>document.getElementById(id);
+let st,score,time,cust,sel,tray,timer,spawn,rec=0;
+try{rec=+localStorage.getItem('cafeRec')||0}catch(e){}
+$('rc').textContent='$'+rec;
+$('mn').innerHTML=MENU.map((m,i)=>`<button class="item" type="button" data-i="${i}"><b>${m.e}</b>${m.n}<small>$${m.p}</small></button>`).join('');
+function toast(t){const e=$('ts');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),700)}
+function newCust(){
+ const lvl=Math.min(3,1+Math.floor((60-time)/20));
+ const n=1+Math.floor(Math.random()*(lvl+1));
+ const want=[];for(let i=0;i<n;i++)want.push(Math.floor(Math.random()*MENU.length));
+ return{face:FACES[Math.floor(Math.random()*FACES.length)],want,pat:Math.max(9,17-lvl*2),left:Math.max(9,17-lvl*2)};
+}
+function render(){
+ $('q').innerHTML=[0,1,2].map(i=>{const c=cust[i];if(!c)return `<div class="cust empty">waiting…</div>`;
+  const need=[...c.want];const got=[...tray];
+  const icons=need.map(w=>{const k=got.indexOf(w);if(k>-1&&i===sel){got.splice(k,1);return `<span class="done">${MENU[w].e}</span>`}return `<span>${MENU[w].e}</span>`}).join('');
+  return `<div class="cust${i===sel?' sel':''}" data-c="${i}"><div class="face">${c.face}</div><div class="want">${icons}</div><div class="bar"><i style="width:${c.left/c.pat*100}%;background:${c.left<4?'var(--bad)':'var(--teal)'}"></i></div></div>`}).join('');
+ $('tr').textContent=tray.map(t=>MENU[t].e).join('');
+ $('sc').textContent='$'+score;$('tm').textContent=time+'s';
+}
+function pickSel(){if(cust[sel])return;sel=cust.findIndex(c=>c);if(sel<0)sel=0}
+function serve(){
+ const c=cust[sel];if(!c){toast('No customer');return}
+ const a=[...c.want].sort().join(),b=[...tray].sort().join();
+ if(a===b){const earn=c.want.reduce((s,w)=>s+MENU[w].p,0)+(c.left>c.pat/2?2:0);score+=earn;toast('+$'+earn+(c.left>c.pat/2?' fast!':''));cust[sel]=null;tray=[];pickSel()}
+ else{toast('Wrong order!');tray=[]}
+ render();
+}
+function tick(){
+ time--;cust.forEach((c,i)=>{if(c){c.left--;if(c.left<=0){cust[i]=null;toast('Customer left 😞');if(i===sel)tray=[]}}});
+ if(Math.random()<.6)for(let i=0;i<3;i++)if(!cust[i]){cust[i]=newCust();break}
+ pickSel();render();if(time<=0)end();
+}
+function start(){score=0;time=60;cust=[newCust(),null,null];sel=0;tray=[];$('ov').style.display='none';render();clearInterval(timer);timer=setInterval(tick,1000)}
+function end(){
+ clearInterval(timer);const best=score>rec;if(best){rec=score;try{localStorage.setItem('cafeRec',rec)}catch(e){}$('rc').textContent='$'+rec}
+ card(`<h1>${best?'New record! 🎉':'Time is up!'}</h1><div class="big">$${score}</div>${best?'<p><b>Show this screen at the counter for your free cookie 🍪</b></p>':'<p>Record: $'+rec+'. Try again to win a free cookie!</p>'}<button id="go" type="button">Play again</button>`);
+}
+function card(h){$('cd').innerHTML=h+`<div class="by">Demo game by <a href="https://bocukz.github.io/doner-ustasi/ozel-oyun/#en">bocukz</a> — your café's menu, logo and reward can go here.</div>`;$('ov').style.display='flex';$('go').onclick=start}
+$('mn').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b||$('ov').style.display!=='none')return;tray.push(+b.dataset.i);if(tray.length>6)tray.shift();render()});
+$('q').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;sel=+c.dataset.c;tray=[];render()});
+$('clr').onclick=()=>{tray=[];render()};
+$('sv').onclick=serve;
+card(`<h1>Corner Café Rush</h1><p>Customers are waiting!</p><ul><li>Tap a customer to pick their order</li><li>Tap menu items to fill the tray</li><li>Press <b>Serve</b> before they leave</li><li>Serve fast for a tip</li></ul><p>60 seconds. Beat the record, win a free cookie 🍪</p><button id="go" type="button">Open the café</button>`);
+}
+</script>
+</body>
+</html>
