@@ -142,6 +142,21 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .box button{margin-top:14px;background:var(--yel);color:#2a1410;font-weight:800;font-size:22px;border-radius:18px;padding:12px 40px;box-shadow:0 5px 0 #b88a00}
 .promo{background:rgba(0,0,0,.22);border-radius:14px;padding:10px;margin-top:12px;font-size:16px}
 .promo.win{background:var(--yel);color:#2a1410;font-weight:800;font-size:19px}
+.ov>.box{margin:auto;width:100%}
+.box .btn2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);box-shadow:none;font-size:18px;padding:8px 24px;margin-top:12px}
+.nm{display:flex;gap:8px;margin-top:12px}
+.nm[hidden]{display:none}
+.nm input{flex:1;font:inherit;font-size:17px;font-weight:700;border:0;border-radius:12px;padding:10px 12px;background:#fff;color:#2a1410;user-select:text;-webkit-user-select:text}
+.nm button{margin:0;font-size:16px;padding:10px 14px;border-radius:12px;box-shadow:0 3px 0 #b88a00;white-space:nowrap}
+.nm button:disabled{opacity:.6}
+.nst{font-size:14px!important;min-height:1.3em}
+.lbl{list-style:none;padding:0!important;margin:10px 0!important}
+.lbl li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;background:rgba(0,0,0,.2);border-radius:10px;padding:5px 10px;margin-bottom:5px;font-size:17px;font-weight:700}
+.lbl li span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbl li.me{background:var(--yel);color:#2a1410}
+.lbl li.shop{background:transparent;border:2px dashed rgba(255,255,255,.55)}
+.box .del{background:none;box-shadow:none;color:#fff;text-decoration:underline;font-size:14px;font-weight:500;padding:8px;margin-top:4px}
+.box .del[hidden]{display:none}
 </style>
 <div class="toast" id="toast"></div>
 <div class="ov" id="start">
@@ -154,7 +169,8 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
       <li>Hazırsa servis et, kasa gerçek fiyatlarla dolar</li>
       <li>3 müşteri kızarsa dükkan kapanır</li>
     </ul>
-    <button id="play">Dükkanı aç</button>
+    <button id="play">Dükkanı aç</button><br>
+    <button class="btn2" id="lb1">🏆 İlk 10</button>
   </div>
 </div>
 <div class="ov" id="end" hidden>
@@ -164,7 +180,21 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
     <div class="big" id="final">0 ₺</div>
     <p id="served"></p>
     <div class="promo" id="promo"></div>
-    <button id="again">Tekrar aç</button>
+    <form class="nm" id="nm" hidden>
+      <input id="nick" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Takma adın" aria-label="Takma adın">
+      <button id="nsave" type="submit">Listeye yaz</button>
+    </form>
+    <p class="nst" id="nst" role="status"></p>
+    <button id="again" style="margin-top:4px">Tekrar aç</button><br>
+    <button class="btn2" id="lb2">🏆 İlk 10</button>
+  </div>
+</div>
+<div class="ov" id="lb" hidden>
+  <div class="box">
+    <h2>🏆 İlk 10</h2>
+    <ul class="lbl" id="lbl"></ul>
+    <button id="lbx">Kapat</button><br>
+    <button class="del" id="ldel" hidden>Beni listeden sil</button>
   </div>
 </div>
 
@@ -311,8 +341,85 @@ function over(){
   $('served').textContent=`${S.served} müşteriye servis yaptın`;
   const pr=$('promo');pr.classList.toggle('win',win);
   pr.textContent=win?'🎉 REKORU GEÇTİN! Bu ekranı kasada göster, ayranın bizden 🥛':`Rekor ${tl(target)} ₺. Geçersen ayran bizden!`;
-  $('end').hidden=false;
+  result={money:S.money,served:S.served,secs:Math.round((Date.now()-S.t0)/1000)};
+  $('nm').hidden=!S.money;$('nick').value=nick;$('nsave').textContent=nick?'Adı değiştir':'Listeye yaz';
+  $('nst').textContent=S.money?'İlk 10 listesi için takma ad yaz, soyadını yazma.':'';
+  $('end').hidden=false;$('end').scrollTop=0;
+  if(nick&&S.money)sendScore(nick);
 }
+
+// ---- Canlı rekor listesi (Supabase). İnternet yoksa oyun aynen çalışır.
+const LB_URL='https://znckqdmovktjdafufjhb.supabase.co/rest/v1/rpc/',LB_KEY='sb_publishable_FTe_dKSG0Qqz3y3vp7vG8Q_JxjaxAii';
+let pid='',nick='';
+try{pid=localStorage.getItem('doner-pid')||'';nick=localStorage.getItem('doner-nick')||''}catch(e){}
+function uuid(){
+  const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+  const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+}
+async function rpc(fn,body){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+  try{
+    const r=await fetch(LB_URL+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:LB_KEY},body:JSON.stringify(body),signal:c.signal});
+    if(!r.ok)throw new Error(r.status);
+    return await r.json();
+  }finally{clearTimeout(t)}
+}
+let result=null; // son oyunun sonucu
+async function sendScore(name){
+  const g=result;if(!g||!g.money)return;
+  $('nsave').disabled=true;$('nst').textContent='Yazılıyor…';
+  let msg;
+  try{
+    if(!pid){pid=uuid();try{localStorage.setItem('doner-pid',pid)}catch(e){}}
+    const r=await rpc('submit_score',{p_game:'doner',p_player:pid,p_name:name,p_score:g.money,p_count:g.served,p_seconds:g.secs});
+    if(r.ok){
+      nick=r.name;try{localStorage.setItem('doner-nick',nick)}catch(e){}
+      $('nick').value=nick;$('nsave').textContent='Adı değiştir';
+      msg=`${nick}, listede ${r.rank}. sıradasın! En iyin ${tl(r.score)} ₺`;
+    }else msg=r.error==='name'?'Bu ad olmadı, başka bir takma ad yaz.':'Bu sefer yazılamadı.';
+  }catch(e){msg='Listeye ulaşılamadı. İnternetini kontrol et.'}
+  $('nsave').disabled=false;
+  if(result===g)$('nst').textContent=msg;
+}
+$('nm').onsubmit=e=>{
+  e.preventDefault();
+  const n=$('nick').value.trim();
+  if(n.length<2){$('nst').textContent='En az 2 harflik bir takma ad yaz.';return}
+  $('nick').blur();sendScore(n);
+};
+function row(cls,a,b,c){
+  const li=document.createElement('li');li.className=cls;
+  for(const x of [a,b,c]){const s=document.createElement('span');s.textContent=x;li.appendChild(s)}
+  return li;
+}
+let lbSeq=0;
+async function openList(){
+  const ul=$('lbl'),q=++lbSeq,shop=row('shop','🏪','Dükkan rekoru',tl(SHOP_RECORD)+' ₺');
+  $('ldel').hidden=true;$('lb').hidden=false;$('lb').scrollTop=0;
+  ul.replaceChildren(shop,row('','','Yükleniyor…',''));
+  let items;
+  try{
+    const r=await rpc('top_scores',{p_game:'doner',p_player:pid||null,p_limit:10});
+    items=r.rows.map(x=>row(x.me?'me':'',['🥇','🥈','🥉'][x.rank-1]||x.rank+'.',x.name,tl(x.score)+' ₺'));
+    if(q===lbSeq)$('ldel').hidden=!r.rows.some(x=>x.me);
+    if(!items.length)items=[row('','👋','Liste boş, ilk sen yaz!','')];
+  }catch(e){items=[row('','📡','Liste şu an açılamadı','')]}
+  if(q===lbSeq)ul.replaceChildren(shop,...items);
+}
+$('lb1').onclick=$('lb2').onclick=openList;
+$('lbx').onclick=()=>{lbSeq++;$('lb').hidden=true};
+$('ldel').onclick=async()=>{
+  $('ldel').disabled=true;
+  try{
+    await rpc('delete_my_score',{p_game:'doner',p_player:pid});
+    nick='';try{localStorage.removeItem('doner-nick')}catch(e){}
+    $('nick').value='';$('nsave').textContent='Listeye yaz';$('nst').textContent='';
+    await openList();
+  }catch(e){$('ldel').textContent='Silinemedi, tekrar dene'}
+  $('ldel').disabled=false;
+};
+
 let last=0;
 function loop(t){
   const dt=last?Math.min(.1,(t-last)/1000):0;last=t;
@@ -327,7 +434,7 @@ function loop(t){
 }
 requestAnimationFrame(loop);
 function start(){
-  S={money:0,lives:3,lvl:1,served:0,on:true,busy:false};
+  S={money:0,lives:3,lvl:1,served:0,on:true,busy:false,t0:Date.now()};
   $('start').hidden=true;$('end').hidden=true;
   newOrder();
 }
